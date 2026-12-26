@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>list waifu</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+h1 {
+    margin-top: 40px;
+    color: #ff75a8;
+    animation: muncul 2s ease;
+}
+
+p {
+    margin-top: 12px;
+    color: #777;
+}
+
+/* TEMPAT KOLOSE FOTO */
+.kolase {
+    width: 90%;
+    max-width: 650px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* KOTAK FOTO */
+.foto {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #f4f4f4;
+    border: 2px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    padding: 0;
+    cursor: pointer;
+
+    opacity: 0;
+    animation: susun 1s ease forwards;
+}
+
+.foto::after {
+    content: attr(data-nomor);
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 48px;
+    font-weight: bold;
+    background: linear-gradient(135deg, #ff75a8, #ffbad1);
+    transition: opacity .3s ease;
+}
+
+.foto.terbuka::after {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* GAMBAR */
+.foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* JEDA ANIMASI */
+.foto:nth-child(1) { animation-delay: .5s; }
+.foto:nth-child(2) { animation-delay: 1s; }
+.foto:nth-child(3) { animation-delay: 1.5s; }
+.foto:nth-child(4) { animation-delay: 2s; }
+.foto:nth-child(5) { animation-delay: 2.5s; }
+.foto:nth-child(6) { animation-delay: 3s; }
+.foto:nth-child(7) { animation-delay: 3.5s; }
+.foto:nth-child(8) { animation-delay: 4s; }
+.foto:nth-child(9) { animation-delay: 4.5s; }
+
+/* ANIMASI */
+@keyframes susun {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* UCAPAN */
+.ucapan {
+    margin: 30px 15px;
+    color: #ff75a8;
+    font-size: 22px;
+    animation: muncul 3s ease;
+}
+</style>
+</head>
+
+<body>
+
+<h1>LIST WAIFU TERSAYANG</h1>
+
+<p>berikut adalah daftar waifu yang saya sayangi</p>
+<p>Tekan angka 1–9 atau klik salah satu nomor untuk membuka gambar</p>
+
+<div class="kolase">
+
+    <!-- FOTO 1 -->
+    <button class="foto" type="button" data-nomor="1" aria-label="Buka gambar 1" aria-pressed="false">
+        <img src="New folder/raiden shogun.jpg" alt="Foto 1">
+    </button>
+
+    <!-- FOTO 2 -->
+    <button class="foto" type="button" data-nomor="2" aria-label="Buka gambar 2" aria-pressed="false">
+        <img src="new folder/tsaritsa anastasya.jpg" alt="Foto 2">
+    </button>
+
+    <!-- FOTO 3 -->
+    <button class="foto" type="button" data-nomor="3" aria-label="Buka gambar 3" aria-pressed="false">
+        <img src="New folder/yori asanagi.jpg" alt="Foto 3">
+    </button>
+
+    <!-- FOTO 4 -->
+    <button class="foto" type="button" data-nomor="4" aria-label="Buka gambar 4" aria-pressed="false"></button>
+
+    <!-- FOTO 5 -->
+    <button class="foto" type="button" data-nomor="5" aria-label="Buka gambar 5" aria-pressed="false"></button>
+
+    <!-- FOTO 6 -->
+    <button class="foto" type="button" data-nomor="6" aria-label="Buka gambar 6" aria-pressed="false"></button>
+
+    <!-- FOTO 7 -->
+    <button class="foto" type="button" data-nomor="7" aria-label="Buka gambar 7" aria-pressed="false"></button>
+
+    <!-- FOTO 8 -->
+    <button class="foto" type="button" data-nomor="8" aria-label="Buka gambar 8" aria-pressed="false"></button>
+
+    <!-- FOTO 9 -->
+    <button class="foto" type="button" data-nomor="9" aria-label="Buka gambar 9" aria-pressed="false"></button>
+
+</div>
+
+<div class="ucapan">
+    <h2>Wish You All The Best! 💗</h2>
+    <p>Terima kasih sudah menjadi waifu tercinta!</p>
+</div>
+
+<script>
+const kartuFoto = document.querySelectorAll(".foto");
+
+function bukaGambar(nomor) {
+    const kartu = document.querySelector(`.foto[data-nomor="${nomor}"]`);
+    if (!kartu || kartu.classList.contains("terbuka")) {
+        return;
+    }
+
+    kartu.classList.add("terbuka");
+    kartu.setAttribute("aria-pressed", "true");
+}
+
+kartuFoto.forEach((kartu) => {
+    kartu.addEventListener("click", () => bukaGambar(kartu.dataset.nomor));
+});
+
+document.addEventListener("keydown", (event) => {
+    if (/^[1-9]$/.test(event.key)) {
+        bukaGambar(event.key);
+    }
+});
+</script>
+
+</body>
+</html>
